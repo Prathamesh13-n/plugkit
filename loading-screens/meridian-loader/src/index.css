@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Sora", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #0b1719;      /* page background */
+  --color-depth: #142c2f;    /* ambient light */
+  --color-mist: #e6efeb;     /* primary text */
+  --color-sage: #8aa39e;     /* secondary text */
+  --color-glass: #7fbcae;    /* cool accent */
+  --color-brass: #e2c99b;    /* warm accent */
+}
+
+body {
+  margin: 0;
+  background: var(--color-ink);
+  color: var(--color-mist);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}

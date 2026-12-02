@@ -1,0 +1,49 @@
+.tide { width: min(100%, 32rem, 62svh); overflow: visible; }
+
+.tide-digits {
+  font-size: 160px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.tide-outline {
+  fill: none;
+  stroke: color-mix(in srgb, var(--color-glass) 55%, transparent);
+  stroke-width: 1.5;
+  filter: drop-shadow(0 0 14px color-mix(in srgb, var(--color-glass) 45%, transparent));
+}
+
+.tide-empty { fill: color-mix(in srgb, var(--color-glass) 12%, transparent); }
+
+/* The water line travels from below the digits (0%) to above them (100%). */
+.tide-level { transform: translateY(calc(182px - var(--progress) * 162px)); }
+
+.tide-wave { animation: tide-slide linear infinite; }
+.tide-wave--back   { fill: var(--color-glass); opacity: 0.35; animation-duration: 3.8s; }
+.tide-wave--middle { fill: var(--color-glass); opacity: 0.65; animation-duration: 2.7s; animation-direction: reverse; }
+.tide-wave--front  { fill: var(--color-brass); animation-duration: 2s; translate: 0 9px; }
+
+@keyframes tide-slide {
+  from { transform: translateX(0); }
+  to   { transform: translateX(180px); }
+}
+
+.tide-bubble {
+  fill: var(--color-mist);
+  animation: tide-rise 4.5s ease-in infinite;
+}
+
+@keyframes tide-rise {
+  0%   { opacity: 0; transform: translate(0, 0); }
+  20%  { opacity: 0.7; }
+  50%  { transform: translate(7px, -60px); }
+  100% { opacity: 0; transform: translate(-3px, -140px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tide-wave { animation: none; }
+  .tide-bubble { display: none; }
+}
+
+.tide-unit { font-size: 44px; }

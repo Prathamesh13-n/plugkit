@@ -1,0 +1,298 @@
+/* Tailwind handles layout and type; this file handles light and motion. */
+
+.loader {
+  --progress: 0;
+  --chord: 0;
+  --exit-duration: 800ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity var(--exit-duration) ease;
+}
+
+.loader[data-leaving="true"] { opacity: 0; pointer-events: none; }
+
+.loader-content {
+  transition: transform var(--exit-duration) var(--ease-out),
+              filter var(--exit-duration) ease;
+}
+
+.loader[data-leaving="true"] .loader-content {
+  transform: scale(1.035);
+  filter: blur(6px);
+}
+
+/* ---------- Entrance ---------- */
+
+.loader-enter {
+  animation: enter 1100ms var(--ease-out) var(--delay, 0ms) both;
+}
+
+@keyframes enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Background ---------- */
+
+.loader-backdrop,
+.loader-light,
+.loader-orbits,
+.loader-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.loader-light {
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 38%, var(--color-depth), transparent 72%),
+    radial-gradient(ellipse 90% 40% at 50% 112%,
+      color-mix(in srgb, var(--color-brass) 11%, transparent), transparent 70%);
+  animation: breathe 9s ease-in-out infinite alternate;
+}
+
+@keyframes breathe {
+  from { opacity: 0.75; }
+  to   { opacity: 1; }
+}
+
+/* Wide, faint orbit lines that echo the globe and drift very slowly. */
+.loader-orbits {
+  inset: auto;
+  top: 39%;
+  left: 50%;
+  width: 150vmax;
+  height: 150vmax;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle closest-side,
+    transparent 0 calc(16.66% - 1px),
+    color-mix(in srgb, var(--color-glass) 9%, transparent) calc(16.66% - 1px) 16.66%
+  );
+  mask-image: radial-gradient(circle closest-side, #000 10%, transparent 75%);
+  animation: drift 14s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  from { transform: scale(1); }
+  to   { transform: scale(1.06); }
+}
+
+/* Static film grain: prevents gradient banding on dark displays. */
+.loader-grain {
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Globe ---------- */
+
+.globe {
+  position: relative;
+  width: clamp(7rem, min(54vw, 30svh), 16rem);
+  aspect-ratio: 1;
+}
+
+.globe-layer,
+.globe-tilt,
+.globe-spin,
+.globe-ring {
+  position: absolute;
+  inset: 0;
+}
+
+.globe-tilt {
+  transform-style: preserve-3d;
+  transform: rotateZ(-18deg) rotateX(-16deg);
+}
+
+.globe-spin {
+  transform-style: preserve-3d;
+  animation: spin 18s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotateY(0deg); }
+  to   { transform: rotateY(360deg); }
+}
+
+.globe-ring {
+  border: 1px solid var(--ring);
+  border-radius: 50%;
+}
+
+.globe-layer--dim { --ring: color-mix(in srgb, var(--color-glass) 22%, transparent); }
+
+.globe-layer--lit {
+  --ring: color-mix(in srgb, var(--color-brass) 85%, transparent);
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--color-brass) 45%, transparent));
+}
+
+/* Oversized by 8px so the glow is not clipped at the sides. */
+.globe-reveal {
+  position: absolute;
+  inset: -8px;
+  overflow: hidden;
+  transform: translateY(calc((1 - var(--progress)) * (100% - 8px)));
+}
+
+.globe-reveal-inner {
+  position: absolute;
+  inset: 8px;
+  /* Cancels the parent's movement, in this element's own height units. */
+  translate: 0 calc((var(--progress) - 1) * (100% + 8px));
+}
+
+/* At 0% the window sits fully below the globe; at 100% it covers everything. */
+.globe-horizon-track {
+  position: absolute;
+  inset: 0;
+  transform: translateY(calc((1 - var(--progress)) * 100%));
+}
+
+.globe-horizon {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-brass) 22% 78%, transparent);
+  box-shadow: 0 0 14px 1px color-mix(in srgb, var(--color-brass) 40%, transparent);
+  transform: scaleX(var(--chord));
+}
+
+.globe-limb {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--color-mist) 18%, transparent);
+  box-shadow: inset 0 0 40px color-mix(in srgb, var(--color-glass) 10%, transparent);
+}
+
+.globe-halo {
+  position: absolute;
+  inset: -35%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side,
+    color-mix(in srgb, var(--color-brass) 17%, transparent), transparent);
+  opacity: calc(0.2 + var(--progress) * 0.8);
+}
+
+/* A single soft pulse marks completion. */
+.loader[data-done="true"] .globe-limb {
+  animation: complete 900ms var(--ease-out) both;
+}
+
+@keyframes complete {
+  40% {
+    border-color: var(--color-brass);
+    box-shadow: 0 0 36px color-mix(in srgb, var(--color-brass) 30%, transparent);
+  }
+  100% { border-color: color-mix(in srgb, var(--color-brass) 60%, transparent); }
+}
+
+/* Short landscape screens: give the header more breathing room. */
+@media (max-height: 26rem) {
+  .globe { width: 6rem; }
+}
+
+/* ---------- Progress bar ---------- */
+
+.bar {
+  position: relative;
+  height: 1px;
+  background: color-mix(in srgb, var(--color-mist) 13%, transparent);
+}
+
+.bar-window { position: absolute; inset: 0; overflow: hidden; }
+
+.bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg,
+    color-mix(in srgb, var(--color-glass) 35%, transparent),
+    var(--color-glass) 40%, var(--color-brass));
+  transform-origin: left;
+  transform: scaleX(var(--progress));
+}
+
+.bar-head-track {
+  position: absolute;
+  inset: 0;
+  transform: translateX(calc(var(--progress) * 100%));
+}
+
+.bar-head {
+  position: absolute;
+  top: -1px;
+  left: -1.5px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--color-mist);
+  box-shadow: 0 0 10px 2px color-mix(in srgb, var(--color-brass) 70%, transparent);
+}
+
+/* ---------- Status messages ---------- */
+
+.message { grid-area: 1 / 1; display: block; }
+.message--in  { animation: message-in 600ms var(--ease-out) 140ms both; }
+.message--out { animation: message-out 360ms ease both; }
+
+@keyframes message-in {
+  from { opacity: 0; transform: translateY(8px); filter: blur(4px); }
+  to   { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+@keyframes message-out {
+  from { opacity: 1; transform: translateY(0); filter: blur(0); }
+  to   { opacity: 0; transform: translateY(-8px); filter: blur(4px); }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .loader-enter,
+  .loader-light,
+  .loader-orbits,
+  .globe-spin,
+  .loader[data-done="true"] .globe-limb { animation: none; }
+
+  .globe-spin { transform: rotateY(14deg); }
+  .message--in { animation: none; }
+  .message--out { display: none; }
+  .loader[data-leaving="true"] .loader-content { transform: none; filter: none; }
+}
+
+/* ---------- Themes ---------- */
+
+.loader[data-theme="tide"] {
+  --color-ink: #07121d;
+  --color-depth: #0f2b42;
+  --color-mist: #e8f3f6;
+  --color-sage: #8ba6b8;
+  --color-glass: #3f9fbe;
+  --color-brass: #a9e4da;
+}
+
+.loader[data-theme="lattice"] {
+  --color-ink: #121010;
+  --color-depth: #2b1f1a;
+  --color-mist: #f3ece7;
+  --color-sage: #aa9c92;
+  --color-glass: #a98f80;
+  --color-brass: #ff9c66;
+}
+
+.loader[data-theme="silk"] {
+  --color-ink: #130d12;
+  --color-depth: #301a28;
+  --color-mist: #f5eaee;
+  --color-sage: #ae96a2;
+  --color-glass: #d76f8c;
+  --color-brass: #f4cf9c;
+}
+
+/* Short landscape screens: keep every style clear of the edges. */
+@media (max-height: 26rem) {
+  .loader .lattice { width: 6.5rem; }
+  .loader .silk { height: 6.5rem; }
+}
+
+@media (max-height: 26rem) {
+  .loader header { display: none; }
+}

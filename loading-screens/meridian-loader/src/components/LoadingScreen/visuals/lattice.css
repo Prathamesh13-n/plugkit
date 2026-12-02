@@ -1,0 +1,42 @@
+.lattice {
+  display: grid;
+  grid-template-columns: repeat(var(--size), 1fr);
+  gap: 3.5%;
+  width: clamp(8rem, min(66vw, 36svh), 19rem);
+  aspect-ratio: 1;
+}
+
+/* Outer element carries the ripple; inner element handles ignition. */
+.lattice-cell {
+  display: block;
+  aspect-ratio: 1;
+  animation: lattice-ripple 2.4s cubic-bezier(0.45, 0, 0.25, 1) var(--wave-delay) infinite;
+}
+
+.lattice-cell > i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 22%;
+  background: color-mix(in srgb, var(--color-glass) 30%, transparent);
+  transform: scale(0.45);
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 600ms ease, box-shadow 600ms ease;
+}
+
+.lattice-cell > i[data-lit="true"] {
+  background: var(--color-brass);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--color-brass) 50%, transparent);
+  transform: scale(0.92);
+}
+
+@keyframes lattice-ripple {
+  0%, 55%, 100% { transform: scale(0.82) rotate(0deg); opacity: 0.5; }
+  25%           { transform: scale(1.18) rotate(90deg); opacity: 1; }
+  56%           { transform: scale(0.82) rotate(90deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lattice-cell { animation: none; }
+  .lattice-cell > i { transition: none; }
+}

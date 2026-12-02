@@ -1,0 +1,54 @@
+/* Override any --pk-otp-* variable on .pk-otp or a parent class. */
+.pk-otp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pk-otp-gap, 0.5rem);
+}
+
+.pk-otp__box {
+  box-sizing: border-box;
+  width: var(--pk-otp-size, 3rem);
+  min-width: 0;
+  height: calc(var(--pk-otp-size, 3rem) * 1.15);
+  padding: 0;
+  text-align: center;
+  font: 600 1.35rem/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--pk-otp-text, #111827);
+  background: var(--pk-otp-bg, #fff);
+  border: 2px solid var(--pk-otp-border, #d1d5db);
+  border-radius: var(--pk-otp-radius, 0.6rem);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.pk-otp__box[data-filled] {
+  border-color: var(--pk-otp-filled, #6b7280);
+}
+
+.pk-otp__box:focus {
+  border-color: var(--pk-otp-accent, #4f46e5);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--pk-otp-accent, #4f46e5) 25%, transparent);
+}
+
+.pk-otp__box:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pk-otp[data-invalid] .pk-otp__box {
+  border-color: var(--pk-otp-error, #dc2626);
+}
+
+.pk-otp__separator {
+  width: 0.75rem;
+  height: 2px;
+  flex-shrink: 0;
+  background: var(--pk-otp-border, #d1d5db);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pk-otp__box {
+    transition: none;
+  }
+}

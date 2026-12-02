@@ -1,0 +1,229 @@
+/*
+  Change the look with --pk-toast-* variables on .pk-toaster or a parent.
+  Light, dark and system themes are built in.
+*/
+.pk-toaster {
+  --pk-toast-width: 352px;
+  --pk-toast-offset: 20px;
+  --pk-toast-exit: 220ms;
+
+  --bg: #ffffff;
+  --text: #242521;
+  --muted: #707268;
+  --border: rgba(36, 37, 33, 0.12);
+  --hover: rgba(36, 37, 33, 0.06);
+  --shadow: 0 6px 18px rgba(36, 37, 33, 0.12), 0 1px 2px rgba(36, 37, 33, 0.08);
+
+  --success: var(--pk-toast-success, #16a34a);
+  --error: var(--pk-toast-error, #e11d48);
+  --warning: var(--pk-toast-warning, #d97706);
+  --info: var(--pk-toast-info, #2563eb);
+  --neutral: var(--pk-toast-neutral, #6366f1);
+
+  position: fixed;
+  z-index: var(--pk-toast-z, 9999);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: calc(var(--pk-toast-width) + 24px);
+  max-width: 100vw;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+  font-family: var(--pk-toast-font, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif);
+}
+
+.pk-toaster[data-theme='dark'] {
+  --bg: #1b2030;
+  --text: #f1f5f9;
+  --muted: #a3adc2;
+  --border: rgba(255, 255, 255, 0.09);
+  --hover: rgba(255, 255, 255, 0.09);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.4);
+  --success: var(--pk-toast-success, #4ade80);
+  --error: var(--pk-toast-error, #fb7185);
+  --warning: var(--pk-toast-warning, #fbbf24);
+  --info: var(--pk-toast-info, #60a5fa);
+  --neutral: var(--pk-toast-neutral, #a5b4fc);
+}
+
+@media (prefers-color-scheme: dark) {
+  .pk-toaster[data-theme='system'] {
+    --bg: #1b2030;
+    --text: #f1f5f9;
+    --muted: #a3adc2;
+    --border: rgba(255, 255, 255, 0.09);
+    --hover: rgba(255, 255, 255, 0.09);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.4);
+    --success: var(--pk-toast-success, #4ade80);
+    --error: var(--pk-toast-error, #fb7185);
+    --warning: var(--pk-toast-warning, #fbbf24);
+    --info: var(--pk-toast-info, #60a5fa);
+    --neutral: var(--pk-toast-neutral, #a5b4fc);
+  }
+}
+
+/* Positions. The extra 12px and 7px are room for each toast's shadow. */
+.pk-toaster[data-position^='top'] { top: calc(var(--pk-toast-offset) - 7px); }
+.pk-toaster[data-position^='bottom'] { bottom: calc(var(--pk-toast-offset) - 7px); }
+.pk-toaster[data-position$='left'] { left: calc(var(--pk-toast-offset) - 12px); }
+.pk-toaster[data-position$='right'] { right: calc(var(--pk-toast-offset) - 12px); }
+.pk-toaster[data-position$='center'] { left: 50%; transform: translateX(-50%); }
+
+/* The slot collapses smoothly when a toast leaves, so the others glide. */
+.pk-toast-slot {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--pk-toast-exit) ease;
+}
+.pk-toast-slot[data-leaving] { grid-template-rows: 0fr; }
+
+.pk-toast-clip {
+  min-height: 0;
+  overflow: hidden;
+  padding: 7px 12px;
+}
+
+.pk-toast {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 14px 12px 15px 14px;
+  overflow: hidden;
+  pointer-events: auto;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--pk-toast-radius, 8px);
+  box-shadow: var(--shadow);
+  animation: pk-toast-in 280ms cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+  transition: opacity var(--pk-toast-exit) ease, transform var(--pk-toast-exit) ease;
+}
+
+.pk-toaster[data-position^='bottom'] .pk-toast { --from: 14px; }
+.pk-toaster[data-position^='top'] .pk-toast { --from: -14px; }
+
+.pk-toast-slot[data-leaving] .pk-toast {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+@keyframes pk-toast-in {
+  from { opacity: 0; transform: translateY(var(--from, 14px)) scale(0.95); }
+  to { opacity: 1; transform: none; }
+}
+
+.pk-toast[data-type='success'] { --accent: var(--success); }
+.pk-toast[data-type='error'] { --accent: var(--error); }
+.pk-toast[data-type='warning'] { --accent: var(--warning); }
+.pk-toast[data-type='info'] { --accent: var(--info); }
+.pk-toast[data-type='default'],
+.pk-toast[data-type='loading'] { --accent: var(--neutral); }
+
+.pk-toast__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-top: 1px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+  border-radius: 8px;
+}
+
+.pk-toast__spinner { animation: pk-toast-spin 0.8s linear infinite; }
+@keyframes pk-toast-spin { to { transform: rotate(360deg); } }
+
+.pk-toast__body {
+  flex: 1;
+  min-width: 0;
+  padding-top: 5px;
+}
+
+.pk-toast__title {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.pk-toast__desc {
+  margin: 3px 0 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.pk-toast__action {
+  margin: 10px 0 0;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border: 0;
+  border-radius: 8px;
+  transition: background 0.15s;
+}
+.pk-toast__action:hover { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+
+.pk-toast__close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-top: 3px;
+  padding: 0;
+  color: var(--muted);
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  transition: background 0.15s, color 0.15s;
+}
+.pk-toast__close:hover { color: var(--text); background: var(--hover); }
+
+.pk-toast__action:focus-visible,
+.pk-toast__close:focus-visible {
+  outline: 2px solid var(--accent, var(--neutral));
+  outline-offset: 2px;
+}
+
+.pk-toast__progress {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: var(--accent);
+  opacity: 0.7;
+  transform-origin: left;
+  animation: pk-toast-progress linear forwards;
+}
+@keyframes pk-toast-progress { to { transform: scaleX(0); } }
+
+@media (max-width: 520px) {
+  .pk-toaster {
+    right: 0 !important;
+    left: 0 !important;
+    width: auto;
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pk-toast,
+  .pk-toast-slot { animation: none; transition: none; }
+  .pk-toast__progress { animation-duration: 0.01ms !important; display: none; }
+  .pk-toast__spinner { animation-duration: 2s; }
+}

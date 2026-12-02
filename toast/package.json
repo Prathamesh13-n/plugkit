@@ -1,0 +1,56 @@
+{
+  "name": "plugkit-toast",
+  "version": "0.1.0",
+  "description": "Tiny, accessible toast notifications for React. No dependencies.",
+  "type": "module",
+  "main": "./dist/plugkit-toast.cjs",
+  "module": "./dist/plugkit-toast.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/plugkit-toast.js",
+      "require": "./dist/plugkit-toast.cjs"
+    },
+    "./style.css": "./dist/style.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "keywords": [
+    "react",
+    "toast",
+    "notifications",
+    "snackbar",
+    "alerts"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Prathamesh13-n/plugkit.git",
+    "directory": "toast"
+  },
+  "scripts": {
+    "dev": "vite",
+    "test": "vitest run",
+    "build": "vite build --mode lib && node -e \"require('fs').copyFileSync('src/index.d.ts','dist/index.d.ts')\"",
+    "build:demo": "vite build --outDir demo-dist",
+    "prepublishOnly": "npm test && npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@vitejs/plugin-react": "^6.3.0",
+    "jsdom": "^31.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}

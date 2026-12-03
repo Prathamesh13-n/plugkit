@@ -1,0 +1,149 @@
+/* Skeleton: no framework required. Set any --skeleton-* variable on an
+   ancestor to restyle. Defaults are for dark backgrounds. */
+
+.skeleton {
+  --_base: var(--skeleton-base, rgb(230 239 235 / 0.07));
+  --_highlight: var(--skeleton-highlight, rgb(226 201 155 / 0.16));
+
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: var(--skeleton-radius, 8px);
+  background: var(--_base);
+}
+
+.skeleton[data-shape="circle"] { border-radius: 50%; }
+.skeleton[data-shape="pill"]   { border-radius: 999px; }
+.skeleton[data-shape="text"]   { border-radius: 5px; }
+
+/* ---------- Shimmer: a soft band travels across, then rests ---------- */
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 20%, var(--_highlight) 50%, transparent 80%);
+  transform: translateX(-100%);
+  animation: skeleton-sweep var(--skeleton-duration, 1800ms) cubic-bezier(0.45, 0, 0.25, 1)
+    var(--skeleton-delay, 0ms) infinite;
+  will-change: transform;
+}
+
+@keyframes skeleton-sweep {
+  0%        { transform: translateX(-100%); }
+  62%, 100% { transform: translateX(100%); }
+}
+
+/* ---------- Pulse: the whole block breathes ---------- */
+
+.skeleton[data-animation="pulse"],
+[data-skeleton-animation="pulse"] .skeleton:not([data-animation]) {
+  animation: skeleton-pulse 2000ms ease-in-out var(--skeleton-delay, 0ms) infinite;
+}
+
+.skeleton[data-animation="pulse"]::after,
+[data-skeleton-animation="pulse"] .skeleton:not([data-animation])::after { display: none; }
+
+@keyframes skeleton-pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.45; }
+}
+
+/* ---------- Still ---------- */
+
+.skeleton[data-animation="none"]::after,
+[data-skeleton-animation="none"] .skeleton:not([data-animation])::after { display: none; }
+
+/* ---------- Presets ---------- */
+
+.skeleton-stack { display: flex; flex-direction: column; width: 100%; }
+
+.skeleton-row { display: flex; align-items: center; }
+
+.skeleton-card {
+  overflow: hidden;
+  border: 1px solid var(--skeleton-border, rgb(230 239 235 / 0.1));
+  border-radius: 16px;
+}
+
+.skeleton-card__image { width: 100%; border-radius: 0; }
+
+.skeleton-card__body { display: flex; flex-direction: column; gap: 4px; padding: 16px; }
+
+.skeleton-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 28px;
+  margin-top: 8px;
+}
+
+.skeleton-list__item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--skeleton-border, rgb(230 239 235 / 0.1));
+}
+
+.skeleton-list__text { display: flex; flex: 1; flex-direction: column; gap: 4px; min-width: 0; }
+
+.skeleton-table__row {
+  display: grid;
+  align-items: center;
+  column-gap: 16px;
+  height: 52px;
+  border-bottom: 1px solid var(--skeleton-border, rgb(230 239 235 / 0.1));
+}
+
+.skeleton-table__row--head { height: 40px; }
+
+/* ---------- Boundary ---------- */
+
+.skeleton-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skeleton-reveal { animation: skeleton-reveal 520ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@keyframes skeleton-reveal {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- Light backgrounds ---------- */
+
+:where([data-theme="light"]) .skeleton {
+  --skeleton-base: rgb(23 38 42 / 0.07);
+  --skeleton-highlight: rgb(255 255 255 / 0.7);
+  --skeleton-border: rgb(23 38 42 / 0.12);
+}
+
+:where([data-theme="light"]) .skeleton-card,
+:where([data-theme="light"]) .skeleton-list__item,
+:where([data-theme="light"]) .skeleton-table__row {
+  border-color: rgb(23 38 42 / 0.12);
+}
+
+/* ---------- Reduced motion: still shapes, gentle fade-in ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::after { display: none; }
+
+  .skeleton[data-animation="pulse"],
+  [data-skeleton-animation="pulse"] .skeleton:not([data-animation]) { animation: none; }
+
+  .skeleton-reveal { animation-name: skeleton-fade; }
+}
+
+@keyframes skeleton-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}

@@ -21,6 +21,8 @@ plugkit is built on three ideas:
 | **Toast** | Small popup messages for success, error, warning and info that close by themselves. Includes actions and promise tracking | [`toast`](./toast) |
 | **Skeleton** | Placeholders that hold the shape of content while it loads: text, avatar, card, list and table. Fades the real content in when ready | [`skeleton`](./skeleton) |
 | **Modal and drawer** | Centred dialogs, side drawers and bottom sheets. Traps focus, closes with Esc, and turns into a swipeable sheet on phones | [`modal`](./modal) |
+| **Command palette** | A `Ctrl+K` search box that finds and runs actions. Fuzzy search, keyboard navigation, second pages and recent commands | [`command-palette`](./command-palette) |
+| **Theme switcher** | Light, dark or system theme that is remembered, never flashes on reload, and reveals the change as a circle from the button pressed | [`theme-switcher`](./theme-switcher) |
 
 More plugins will be added over time.
 
@@ -30,7 +32,7 @@ Every folder is its own small project. You need [Node.js](https://nodejs.org) 22
 
 ```bash
 git clone https://github.com/Prathamesh13-n/plugkit.git
-cd plugkit/otp-input      # or loading-screen, toast, skeleton, modal
+cd plugkit/otp-input      # or loading-screen, toast, skeleton, modal, command-palette, theme-switcher
 npm install
 npm run dev
 ```
@@ -61,6 +63,8 @@ plugkit/
 ├── toast/            toast notifications
 ├── skeleton/         skeleton loaders
 ├── modal/            modal, drawer and bottom sheet
+├── command-palette/  Ctrl+K command palette
+├── theme-switcher/   light, dark and system theme
 └── README.md         this file
 ```
 

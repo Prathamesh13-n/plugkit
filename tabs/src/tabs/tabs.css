@@ -1,0 +1,197 @@
+/* Tabs and accordion. Colours come from the text colour around them, so they
+   work on any background. Override these to taste. */
+
+.tabs,
+.acc {
+  --tabs-line: color-mix(in srgb, currentColor 14%, transparent);
+  --tabs-accent: currentColor;
+  --tabs-pill: color-mix(in srgb, currentColor 11%, transparent);
+  --tabs-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Tabs ---------- */
+
+.tabs[data-orientation="vertical"] {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 2rem;
+}
+
+.tabs-list {
+  position: relative;
+  display: flex;
+  gap: 0.25rem;
+  overflow: auto;
+  scrollbar-width: none;
+}
+.tabs-list::-webkit-scrollbar { display: none; }
+
+.tabs[data-orientation="vertical"] .tabs-list {
+  flex-direction: column;
+  align-self: start;
+}
+
+/* One indicator glides between tabs. */
+.tabs-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--w, 0);
+  height: var(--h, 0);
+  transform: translate(var(--x, 0), var(--y, 0));
+  pointer-events: none;
+  opacity: 0;
+}
+.tabs-indicator[data-visible="true"] { opacity: 1; }
+.tabs-indicator[data-ready="true"] {
+  transition: transform 420ms var(--tabs-ease), width 420ms var(--tabs-ease), height 420ms var(--tabs-ease);
+}
+
+/* Line variant */
+.tabs-list[data-variant="line"] { gap: 0.125rem; }
+.tabs-list[data-variant="line"] .tabs-indicator { background: var(--tabs-accent); }
+
+.tabs[data-orientation="horizontal"] .tabs-list[data-variant="line"] {
+  box-shadow: inset 0 -1px 0 var(--tabs-line);
+}
+.tabs[data-orientation="horizontal"] .tabs-list[data-variant="line"] .tabs-indicator {
+  top: auto;
+  bottom: 0;
+  height: 2px;
+  transform: translateX(var(--x, 0));
+}
+
+.tabs[data-orientation="vertical"] .tabs-list[data-variant="line"] {
+  box-shadow: inset -1px 0 0 var(--tabs-line);
+}
+.tabs[data-orientation="vertical"] .tabs-list[data-variant="line"] .tabs-indicator {
+  left: auto;
+  right: 0;
+  width: 2px;
+  transform: translateY(var(--y, 0));
+}
+
+/* Pill variant */
+.tabs-list[data-variant="pill"] {
+  align-self: start;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.25rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 5%, transparent);
+  box-shadow: inset 0 0 0 1px var(--tabs-line);
+}
+.tabs[data-orientation="vertical"] .tabs-list[data-variant="pill"] { border-radius: 1.25rem; }
+.tabs-list[data-variant="pill"] .tabs-indicator {
+  border-radius: 999px;
+  background: var(--tabs-pill);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 10%, transparent);
+}
+.tabs-list[data-variant="pill"] .tabs-tab { border-radius: 999px; }
+
+.tabs-tab {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  text-align: left;
+  opacity: 0.55;
+  cursor: pointer;
+  transition: opacity 200ms ease;
+}
+.tabs-list[data-variant="pill"] .tabs-tab { padding: 0.5rem 1rem; }
+.tabs-tab:hover:not(:disabled) { opacity: 0.85; }
+.tabs-tab[aria-selected="true"] { opacity: 1; }
+.tabs-tab:disabled { opacity: 0.3; cursor: not-allowed; }
+
+.tabs-tab:focus-visible,
+.tabs-panel:focus-visible,
+.acc-trigger:focus-visible {
+  outline: 2px solid color-mix(in srgb, currentColor 70%, transparent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.tabs-panel {
+  padding-top: 1.5rem;
+  animation: tabs-in 360ms var(--tabs-ease);
+}
+.tabs[data-orientation="vertical"] .tabs-panel { padding-top: 0.75rem; }
+
+@keyframes tabs-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- Accordion ---------- */
+
+.acc { border-top: 1px solid var(--tabs-line); }
+.acc-item { border-bottom: 1px solid var(--tabs-line); }
+.acc-heading { margin: 0; font: inherit; }
+
+.acc-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding: 1.125rem 0.25rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.9375rem;
+  text-align: left;
+  cursor: pointer;
+}
+.acc-trigger:disabled { opacity: 0.35; cursor: not-allowed; }
+.acc-trigger > span { opacity: 0.88; transition: opacity 200ms ease; }
+.acc-trigger:hover:not(:disabled) > span,
+.acc-item[data-state="open"] .acc-trigger > span { opacity: 1; }
+
+.acc-chevron {
+  flex: none;
+  opacity: 0.55;
+  transition: transform 360ms var(--tabs-ease);
+}
+.acc-item[data-state="open"] .acc-chevron { transform: rotate(180deg); }
+
+/* Height animates from 0fr to 1fr, so no measuring is needed. */
+.acc-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 360ms var(--tabs-ease);
+}
+.acc-item[data-state="open"] .acc-panel { grid-template-rows: 1fr; }
+
+.acc-clip { min-height: 0; overflow: hidden; }
+
+.acc-body {
+  padding: 0 0.25rem 1.25rem;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 260ms ease, transform 360ms var(--tabs-ease);
+}
+.acc-item[data-state="open"] .acc-body {
+  opacity: 0.75;
+  transform: none;
+  transition-delay: 60ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tabs-indicator[data-ready="true"],
+  .acc-panel,
+  .acc-chevron,
+  .acc-body { transition-duration: 1ms; transition-delay: 0s; }
+  .tabs-panel { animation: none; }
+}

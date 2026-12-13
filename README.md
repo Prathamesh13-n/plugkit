@@ -24,6 +24,7 @@ plugkit is built on three ideas:
 | **Command palette** | A `Ctrl+K` search box that finds and runs actions. Fuzzy search, keyboard navigation, second pages and recent commands | [`command-palette`](./command-palette) |
 | **Theme switcher** | Light, dark or system theme that is remembered, never flashes on reload, and reveals the change as a circle from the button pressed | [`theme-switcher`](./theme-switcher) |
 | **Tabs and accordion** | Tabs with a gliding indicator (line or pill, horizontal or vertical) and accordions that open smoothly. Full keyboard support | [`tabs`](./tabs) |
+| **Dropdown menu** | The menu behind an Account or More button. Flips when there is no room, with arrow keys, type-to-jump, ticks and radio choices | [`dropdown-menu`](./dropdown-menu) |
 
 More plugins will be added over time.
 
@@ -33,7 +34,7 @@ Every folder is its own small project. You need [Node.js](https://nodejs.org) 22
 
 ```bash
 git clone https://github.com/Prathamesh13-n/plugkit.git
-cd plugkit/otp-input      # or loading-screen, toast, skeleton, modal, command-palette, theme-switcher, tabs
+cd plugkit/otp-input      # or loading-screen, toast, skeleton, modal, command-palette, theme-switcher, tabs, dropdown-menu
 npm install
 npm run dev
 ```
@@ -67,6 +68,7 @@ plugkit/
 ├── command-palette/  Ctrl+K command palette
 ├── theme-switcher/   light, dark and system theme
 ├── tabs/             tabs and accordion
+├── dropdown-menu/    dropdown menu
 └── README.md         this file
 ```
 
